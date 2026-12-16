@@ -1,0 +1,15 @@
+{
+  "name": "sidekick",
+  "description": "",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/backend-hono",
+    "packages/frontend"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trineshl/sidekick.git"
+  },
+  "homepage": "https://github.com/trineshl/sidekick#readme"
+}
