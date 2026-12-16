@@ -35,7 +35,7 @@ export const isFreePlan = (plan: purchasedPlansInf | undefined) =>
 export let CURRENCY = "INR";
 export let CURRENCY_SYMBOL = getCurrencySymbol(CURRENCY);
 
-export const freePurchasedPlan = {
+export let freePurchasedPlan = {
   plan_id: "starter",
   purchased_at: "",
   status: "free",
@@ -44,7 +44,7 @@ export const freePurchasedPlan = {
   for_no_users: 2,
 };
 
-export const plans: Plan[] = [
+export let plans: Plan[] = [
   {
     id: "starter",
     title: "Starter",
@@ -245,15 +245,15 @@ const setCurrency = (currency: any, currencySymbol: string) => {
 };
 
 const setFreePlan = (freePlan: typeof freePurchasedPlan) => {
-  Object.assign(freePurchasedPlan, freePlan);
+  freePurchasedPlan = freePlan || freePurchasedPlan;
 };
 
 const setPremiumPlans = (premiumPlans: Plan[]) => {
-  Object.assign(plans, premiumPlans);
+  plans = premiumPlans || plans;
 };
 
 const setFaqs = (faqItems: FAQItem[]) => {
-  faqs = faqItems;
+  faqs = faqItems || faqs;
 };
 
 export { setCurrency, setFreePlan, setPremiumPlans, setFaqs };

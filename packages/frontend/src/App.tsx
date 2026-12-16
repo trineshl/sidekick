@@ -46,8 +46,6 @@ function App({ appRoutes, publicRoutes }: IAppProps) {
     [setActiveOrg],
   );
 
-  console.log('App rendered');
-
   return (
     <QueryClientProvider client={queryClient}>
       <AppContext.Provider
