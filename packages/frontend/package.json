@@ -14,8 +14,7 @@
     "build": "npm run build:lib",
     "build:css": "node scripts/build-css.mjs",
     "build:lib": "npm run build:css && rollup -c",
-    "lint": "eslint .",
-    "prepare": "npm run build"
+    "lint": "eslint ."
   },
   "dependencies": {},
   "peerDependencies": {

@@ -16,8 +16,7 @@
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
-    "prepare": "npm run build"
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "peerDependencies": {
     "@aws-sdk/client-s3": "^3.983.0",
