@@ -181,6 +181,12 @@ const calculateAmount = (
     });
   }
 
+  if (selectedPlanRecord.isUserBasedPlan === false) {
+    return billingPeriod === "yearly"
+      ? parseFloat(selectedPlanRecord.yearlyPrice)
+      : parseFloat(selectedPlanRecord.monthlyPrice);
+  }
+
   const minUser = minUserRequired || selectedPlanRecord.minUserRequired;
   const teamSizeForCalculation =
     for_no_users <= minUser ? minUser : for_no_users;
@@ -233,6 +239,8 @@ paymentGateWayRouter.post("/create-order", async (c) => {
         billing_contact_no,
       });
 
+      const selectedPlanRecord = plans.find((plan) => plan.id === planId);
+
       const amount = calculateAmount(billingPeriod, for_no_users, planId);
 
       const options = {
@@ -260,7 +268,7 @@ paymentGateWayRouter.post("/create-order", async (c) => {
 
       const purchasePlanRec = {
         for_months: billingPeriod === "yearly" ? 12 : 1,
-        for_no_users,
+        for_no_users: selectedPlanRecord?.isUserBasedPlan === false ? selectedPlanRecord?.maxUserRequired : for_no_users,
         plan_id: planId,
         user_id: userId,
 

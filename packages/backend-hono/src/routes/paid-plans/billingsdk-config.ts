@@ -20,6 +20,7 @@ export interface Plan {
     icon: string;
     iconColor?: string;
   }[];
+  isUserBasedPlan?: boolean;
 }
 
 export interface CurrentPlan {

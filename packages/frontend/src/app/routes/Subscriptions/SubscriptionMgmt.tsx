@@ -69,7 +69,7 @@ const SubscriptionMgmt = () => {
                   // onClick: () => navigate('/infrastructure/checkout?purchasePlanId=' + activePlan.purchased_id),
                   onClick: () => setIsDialogOpen(true),
                 },
-                canShow: activePlan.for_no_users < activePurchasedPlan.maxUserRequired,
+                canShow: activePurchasedPlan.isUserBasedPlan !== false && activePlan.for_no_users < activePurchasedPlan.maxUserRequired,
               }}
               canShowUpdatePlanBtn={false}
               updatePlan={{
